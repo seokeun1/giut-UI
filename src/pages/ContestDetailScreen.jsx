@@ -12,27 +12,36 @@ const contestDetail = {
   link: "https://contest.seoul.go.kr",
 };
 
-const mockTeams = [
+// 기본 목업 데이터 (데이터 구조를 isOpen 불리언 값으로 통일했습니다)
+const initialMockTeams = [
   {
     id: 1,
     name: "데이터로 서울을",
     currentCount: 3,
     maxCount: 5,
     positions: [
-      { name: "백엔드", type: "primary" }, // 파란색 활성 태그
-      { name: "프론트엔드", type: "default" }, // 회색 비활성 태그
-      { name: "기획", type: "default" },
+      { name: "백엔드", isOpen: true }, // 파란색 활성 태그
+      { name: "프론트엔드", isOpen: false }, // 회색 비활성 태그
+      { name: "기획", isOpen: false },
     ],
   },
 ];
 
 export const ContestDetailScreen = () => {
   const navigate = useNavigate();
-  const [activeTab, setActiveTab] = useState("개요"); // 탭 상태 관리
+  const [activeTab, setActiveTab] = useState("개요");
+
+  const [teamList, setTeamList] = useState(() => {
+    // 1. 내가 새로 만든 팀들을 불러옵니다. (없으면 빈 배열 [])
+    const savedTeams = JSON.parse(localStorage.getItem("teamList")) || [];
+
+    // 2. [내가 만든 팀들] 뒤에 [기존 목업 데이터]를 이어 붙여서 보여줍니다!
+    return [...savedTeams, ...initialMockTeams];
+  });
 
   return (
     <div className="flex flex-col min-h-screen bg-white">
-      {/* --- 2. 상단 네비게이션 헤더 --- */}
+      {/* 상단 네비게이션 헤더 */}
       <div className="flex justify-between items-center px-5 py-4">
         <button onClick={() => navigate(-1)} className="text-gray-800 p-1">
           <svg
@@ -83,22 +92,17 @@ export const ContestDetailScreen = () => {
         </div>
       </div>
 
-      {/* --- 3. 공모전 상세 정보 영역 --- */}
+      {/* 공모전 상세 정보 영역 */}
       <div className="px-5 pt-2 pb-6">
-        {/* 태그 */}
         <span className="inline-block px-2.5 py-1 mb-3 border border-blue-200 text-blue-500 rounded-md text-xs font-semibold">
           {contestDetail.tag}
         </span>
-
-        {/* 제목 & 주최사 */}
         <h1 className="text-xl font-bold text-gray-900 mb-1">
           {contestDetail.title}
         </h1>
         <p className="text-sm text-gray-500 mb-6">{contestDetail.host}</p>
 
-        {/* 상세 메타 정보 리스트 */}
         <div className="space-y-3">
-          {/* 접수 기간 */}
           <div className="flex items-center text-sm">
             <div className="w-24 flex items-center gap-2 text-gray-500">
               <svg
@@ -118,8 +122,6 @@ export const ContestDetailScreen = () => {
             </div>
             <div className="text-gray-900">{contestDetail.period}</div>
           </div>
-
-          {/* 참가 대상 */}
           <div className="flex items-center text-sm">
             <div className="w-24 flex items-center gap-2 text-gray-500">
               <svg
@@ -139,8 +141,6 @@ export const ContestDetailScreen = () => {
             </div>
             <div className="text-gray-900">{contestDetail.target}</div>
           </div>
-
-          {/* 시상 규모 */}
           <div className="flex items-center text-sm">
             <div className="w-24 flex items-center gap-2 text-gray-500">
               <svg
@@ -160,8 +160,6 @@ export const ContestDetailScreen = () => {
             </div>
             <div className="text-gray-900">{contestDetail.prize}</div>
           </div>
-
-          {/* 공식 사이트 */}
           <div className="flex items-center text-sm">
             <div className="w-24 flex items-center gap-2 text-gray-500">
               <svg
@@ -184,25 +182,12 @@ export const ContestDetailScreen = () => {
               className="text-blue-600 flex items-center gap-1 hover:underline truncate"
             >
               {contestDetail.link}
-              <svg
-                className="w-3.5 h-3.5"
-                fill="none"
-                viewBox="0 0 24 24"
-                stroke="currentColor"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={2}
-                  d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"
-                />
-              </svg>
             </a>
           </div>
         </div>
       </div>
 
-      {/* --- 4. 탭 메뉴 --- */}
+      {/* 탭 메뉴 */}
       <div className="flex border-b border-gray-200">
         <button
           onClick={() => setActiveTab("개요")}
@@ -218,20 +203,21 @@ export const ContestDetailScreen = () => {
         </button>
       </div>
 
-      {/* --- 5. 팀 구성하기 & 리스트 영역 --- */}
+      {/* 팀 구성하기 & 리스트 영역 */}
       <div className="px-5 pt-6 pb-10 flex-1 bg-white">
-        {/* 메인 액션 버튼 */}
         <button
-          className="w-full bg-blue-600 text-white font-bold py-4 rounded-xl text-lg hover:bg-blue-700 transition-colors shadow-sm mb-10"
           onClick={() => navigate("/team/create")}
+          className="w-full bg-blue-600 text-white font-bold py-4 rounded-xl text-lg hover:bg-blue-700 transition-colors shadow-sm mb-10"
         >
           팀 구성하기
         </button>
 
-        {/* 모집 중인 팀 헤더 */}
         <div className="flex justify-between items-center mb-4">
           <h2 className="text-base font-bold text-gray-900">모집 중인 팀</h2>
-          <button className="text-xs text-gray-400 hover:text-gray-600 flex items-center">
+          <button
+            onClick={() => navigate("/team")}
+            className="text-xs text-gray-400 hover:text-gray-600 flex items-center"
+          >
             전체 보기
             <svg
               className="w-3 h-3 ml-0.5"
@@ -249,11 +235,12 @@ export const ContestDetailScreen = () => {
           </button>
         </div>
 
-        {/* 팀 카드 리스트 */}
+        {/* 👇 상태값 teamList를 순회하여 렌더링하도록 변경 */}
         <div className="space-y-3">
-          {mockTeams.map((team) => (
+          {teamList.map((team) => (
             <div
               key={team.id}
+              onClick={() => navigate("/team/detail", { state: { team } })}
               className="border border-gray-100 rounded-2xl p-4 shadow-sm bg-white"
             >
               <div className="flex justify-between items-center mb-3">
@@ -263,13 +250,12 @@ export const ContestDetailScreen = () => {
                 </span>
               </div>
 
-              {/* 포지션 슬롯 태그 */}
               <div className="flex gap-2">
                 {team.positions.map((pos, idx) => (
                   <span
                     key={idx}
                     className={`px-2.5 py-1.5 rounded-md text-xs font-semibold ${
-                      pos.type === "primary"
+                      pos.isOpen
                         ? "bg-blue-50 text-blue-600"
                         : "bg-gray-50 text-gray-500"
                     }`}

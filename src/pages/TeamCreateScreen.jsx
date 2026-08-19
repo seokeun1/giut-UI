@@ -9,6 +9,36 @@ export const TeamCreateScreen = () => {
   const [activityMode, setActivityMode] = useState("온라인 + 오프라인");
   const [introduction, setIntroduction] = useState("");
 
+  const handleCreateTeam = () => {
+    if (!teamName.trim()) {
+      alert("팀명을 입력해주세요!");
+      return;
+    }
+
+    // 새로 만들어진 팀 데이터 객체 조립
+    const newTeam = {
+      id: Date.now(), // 고유 아이디 생성
+      name: teamName,
+      category: "IT/과학", // (기본값 설정)
+      currentCount: 1, // 방장은 포함이므로 1명
+      maxCount: 5,
+      // 선택한 포지션들을 모집 중(isOpen: true) 상태로 변환
+      positions: positions.map((pos) => ({ name: pos, isOpen: true })),
+    };
+
+    // 기존 localStorage에 저장된 팀 목록을 불러옴 (없으면 빈 배열)
+    const existingTeams = JSON.parse(localStorage.getItem("teamList")) || [];
+
+    // 새 팀을 맨 앞에 추가해서 다시 저장
+    localStorage.setItem(
+      "teamList",
+      JSON.stringify([newTeam, ...existingTeams]),
+    );
+
+    // 완료 알림 후 팀 리스트(6번) 화면으로 이동
+    alert("팀이 성공적으로 등록되었습니다!");
+    navigate("/detail");
+  };
   const togglePosition = (pos) => {
     if (positions.includes(pos)) {
       setPositions(positions.filter((p) => p !== pos));
@@ -137,7 +167,10 @@ export const TeamCreateScreen = () => {
       </div>
 
       <div className="mt-auto pt-4 pb-2">
-        <button className="w-full bg-blue-600 text-white font-bold py-4 rounded-xl text-lg hover:bg-blue-700 transition-colors shadow-sm">
+        <button
+          onClick={handleCreateTeam}
+          className="w-full bg-blue-600 text-white font-bold py-4 rounded-xl text-lg hover:bg-blue-700 transition-colors shadow-sm"
+        >
           팀 등록하기
         </button>
       </div>

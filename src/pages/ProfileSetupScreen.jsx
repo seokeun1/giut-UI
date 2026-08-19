@@ -5,8 +5,8 @@ export const ProfileSetupScreen = () => {
   const navigate = useNavigate();
 
   const [department, setDepartment] = useState("컴퓨터과학부");
-  const [studentId, setStudentId] = useState("20201234");
-  const [gender, setGender] = useState("여성");
+  const [studentId, setStudentId] = useState("20221234");
+  const [gender, setGender] = useState("남성");
 
   const [experiences, setExperiences] = useState(["공모전 참여"]);
   const [interests, setInterests] = useState(["AI/ML"]);

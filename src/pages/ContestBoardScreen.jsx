@@ -40,7 +40,10 @@ export const ContestBoardScreen = () => {
           <h1 className="text-2xl font-extrabold text-blue-600 tracking-tight">
             기웃
           </h1>
-          <button className="text-gray-800">
+          <button
+            onClick={() => navigate("/notifications")}
+            className="text-gray-800"
+          >
             <svg
               xmlns="http://www.w3.org/2000/svg"
               fill="none"
