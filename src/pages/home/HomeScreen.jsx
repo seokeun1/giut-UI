@@ -1,4 +1,5 @@
 import { useNavigate } from "react-router-dom";
+import logoSymbol from "../../assets/images/logo-symbol.png";
 
 // --- 1. 화면에 보여줄 간략한 목업 데이터 ---
 const contestList = [
@@ -30,10 +31,22 @@ export const HomeScreen = () => {
   return (
     <div className="bg-gray-50 min-h-screen pb-24">
       {/* --- 2. 상단 헤더 --- */}
-      <div className="bg-white px-5 pt-6 pb-3 flex justify-between items-center shadow-sm">
-        <h1 className="text-2xl font-extrabold text-blue-600 tracking-tight">
-          기웃
-        </h1>
+      <div className="bg-white px-5 pt-6 pb-3 flex justify-between items-center shadow-sm shrink-0">
+        {/* 👇 로고 이미지와 '기웃' 텍스트를 하나의 그룹으로 묶고 수평 정렬(items-center) 처리 */}
+        <div className="flex items-center gap-2">
+          <h1 className="text-2xl font-extrabold text-blue-600 tracking-tight">
+            기웃
+          </h1>
+          <img
+            src={logoSymbol}
+            alt="기웃 심볼"
+            // relative: 위치 조절의 기준점
+            // -left-1: 왼쪽으로 살짝 이동
+            // top-0.5: 아래쪽으로 살짝 이동
+            className="w-10 h-10 object-contain relative -left-1 top-0.5"
+          />
+        </div>
+        {/* 우측 아이콘 버튼 영역 */}
         <div className="flex gap-4 text-gray-800">
           <button>
             <svg
@@ -67,7 +80,6 @@ export const HomeScreen = () => {
           </button>
         </div>
       </div>
-
       <div className="p-5 space-y-5">
         {/* --- 3. 환영 배너 (선택 사항) --- */}
         <div className="bg-gradient-to-r from-blue-600 to-blue-400 rounded-2xl p-5 text-white shadow-md">
@@ -81,10 +93,10 @@ export const HomeScreen = () => {
 
         {/* --- 4. 공모전 섹션 카드 --- */}
         <div className="bg-white rounded-2xl p-5 shadow-sm border border-gray-100">
-          <div className="flex justify-between items-end mb-4">
+          <div className="flex justify-between items-center mb-4">
             <h3 className="font-bold text-lg text-gray-900">🏆 인기 공모전</h3>
             <button className="text-xs text-gray-400 font-medium hover:text-gray-600 flex items-center">
-              더보기{" "}
+              더보기
               <svg
                 className="w-3 h-3 ml-0.5"
                 fill="none"
@@ -101,12 +113,11 @@ export const HomeScreen = () => {
             </button>
           </div>
 
-          {/* 리스트 목록 */}
           <div className="space-y-4">
             {contestList.map((item) => (
               <div
                 key={item.id}
-                onClick={() => navigate("/detail")} // 상세 페이지 이동 연결
+                onClick={() => navigate("/detail")}
                 className="flex justify-between items-center cursor-pointer group"
               >
                 <div className="flex items-center gap-3 overflow-hidden">
@@ -125,14 +136,13 @@ export const HomeScreen = () => {
           </div>
         </div>
 
-        {/* --- 5. 대외활동 섹션 카드 --- */}
         <div className="bg-white rounded-2xl p-5 shadow-sm border border-gray-100">
-          <div className="flex justify-between items-end mb-4">
+          <div className="flex justify-between items-center mb-4">
             <h3 className="font-bold text-lg text-gray-900">
               ✨ 추천 대외활동
             </h3>
             <button className="text-xs text-gray-400 font-medium hover:text-gray-600 flex items-center">
-              더보기{" "}
+              더보기
               <svg
                 className="w-3 h-3 ml-0.5"
                 fill="none"
@@ -170,8 +180,6 @@ export const HomeScreen = () => {
             ))}
           </div>
         </div>
-
-        {/* 나중에 이곳에 '🔥 방금 올라온 팀 구인글' 같은 섹션을 통째로 복사해서 붙여넣으면 됩니다! */}
       </div>
     </div>
   );
