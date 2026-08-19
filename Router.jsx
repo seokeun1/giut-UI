@@ -2,18 +2,16 @@ import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { useEffect } from "react";
 import { EmptyLayout } from "./src/layouts/EmptyLayout";
 import { MainLayout } from "./src/layouts/MainLayout";
-
-import { OnboardingScreen } from "./src/pages/OnboardingScreen";
-import { ProfileSetupScreen } from "./src/pages/ProfileSetupScreen";
-import { ContestBoardScreen } from "./src/pages/ContestBoardScreen";
-import { ContestDetailScreen } from "./src/pages/ContestDetailScreen";
-import { TeamCreateScreen } from "./src/pages/TeamCreateScreen";
-import { TeamListScreen } from "./src/pages/TeamListScreen";
-import { TeamMemberSearchScreen } from "./src/pages/TeamMemberSearchScreen";
+import { HomeScreen } from "./src/pages/home/HomeScreen";
+import { OnboardingScreen } from "./src/pages/onboarding/OnboardingScreen";
+import { ProfileSetupScreen } from "./src/pages/onboarding/ProfileSetupScreen";
+import { ContestDetailScreen } from "./src/pages/home/ContestDetailScreen";
+import { TeamCreateScreen } from "./src/pages/teams/TeamCreateScreen";
+import { TeamMemberSearchScreen } from "./src/pages/teams/TeamMemberSearchScreen";
 import { ChatScreen } from "./src/pages/ChatScreen";
 import { MyPageScreen } from "./src/pages/MyPageScreen";
 import { NotificationScreen } from "./src/pages/NotificationScreen";
-import { TeamDetailScreen } from "./src/pages/TeamDetailScreen";
+import { TeamDetailScreen } from "./src/pages/teams/TeamDetailScreen";
 
 export const Router = () => {
   useEffect(() => {
@@ -37,15 +35,14 @@ export const Router = () => {
           <Route path="/profile" element={<ProfileSetupScreen />} />
           <Route path="/detail" element={<ContestDetailScreen />} />
           <Route path="/team/create" element={<TeamCreateScreen />} />
-          <Route path="/team/search" element={<TeamMemberSearchScreen />} />
-          <Route path="/chat" element={<ChatScreen />} />
           <Route path="/team/detail" element={<TeamDetailScreen />} />
+          <Route path="/notifications" element={<NotificationScreen />} />
         </Route>
 
         <Route element={<MainLayout />}>
-          <Route path="/home" element={<ContestBoardScreen />} />
-          <Route path="/team" element={<TeamListScreen />} />
-          <Route path="/notifications" element={<NotificationScreen />} />
+          <Route path="/home" element={<HomeScreen />} />
+          <Route path="/team/search" element={<TeamMemberSearchScreen />} />
+          <Route path="/chat" element={<ChatScreen />} />
           <Route path="/my" element={<MyPageScreen />} />
         </Route>
       </Routes>

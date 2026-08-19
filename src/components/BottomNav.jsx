@@ -4,14 +4,18 @@ export const BottomNav = () => {
   const navigate = useNavigate();
   const location = useLocation();
 
+  // 현재 경로가 탭의 경로와 일치하는지 확인하는 헬퍼 함수
+  const isActive = (path) => location.pathname.startsWith(path);
+
   return (
-    <div className="absolute bottom-0 w-full bg-white border-t border-gray-100 px-6 py-2 pb-6 flex justify-between items-center z-50">
+    <div className="absolute bottom-0 w-full bg-white border-t border-gray-100 px-4 py-3 pb-7 flex justify-around items-center z-50 shadow-[0_-5px_15px_-10px_rgba(0,0,0,0.05)]">
+      {/* 1. 홈 탭 */}
       <button
         onClick={() => navigate("/home")}
-        className="flex flex-col items-center gap-1"
+        className="flex flex-col items-center gap-1.5 w-16"
       >
         <svg
-          className={`w-6 h-6 ${location.pathname === "/home" ? "text-blue-600" : "text-gray-400 hover:text-gray-600"}`}
+          className={`w-6 h-6 ${isActive("/home") ? "text-blue-600" : "text-gray-400 hover:text-gray-600"}`}
           fill="currentColor"
           viewBox="0 0 24 24"
         >
@@ -19,18 +23,19 @@ export const BottomNav = () => {
           <path d="M12 5.432l8.159 8.159c.03.03.06.058.091.086v6.198c0 1.035-.84 1.875-1.875 1.875H15a.75.75 0 01-.75-.75v-4.5a.75.75 0 00-.75-.75h-3a.75.75 0 00-.75.75V21a.75.75 0 01-.75.75H5.625a1.875 1.875 0 01-1.875-1.875v-6.198a2.29 2.29 0 00.091-.086L12 5.43z" />
         </svg>
         <span
-          className={`text-[10px] ${location.pathname === "/home" ? "font-bold text-blue-600" : "font-medium text-gray-400"}`}
+          className={`text-[10px] ${isActive("/home") ? "font-bold text-blue-600" : "font-medium text-gray-400"}`}
         >
           홈
         </span>
       </button>
 
+      {/* 2. 기웃허브 탭 (팀원 찾기 화면으로 연결) */}
       <button
-        onClick={() => navigate("/team")}
-        className="flex flex-col items-center gap-1"
+        onClick={() => navigate("/team/search")}
+        className="flex flex-col items-center gap-1.5 w-16"
       >
         <svg
-          className={`w-6 h-6 ${location.pathname === "/team" ? "text-blue-600" : "text-gray-400 hover:text-gray-600"}`}
+          className={`w-6 h-6 ${isActive("/team/search") ? "text-blue-600" : "text-gray-400 hover:text-gray-600"}`}
           fill="none"
           viewBox="0 0 24 24"
           stroke="currentColor"
@@ -43,36 +48,19 @@ export const BottomNav = () => {
           />
         </svg>
         <span
-          className={`text-[10px] ${location.pathname === "/team" ? "font-bold text-blue-600" : "font-medium text-gray-400"}`}
+          className={`text-[10px] ${isActive("/team/search") ? "font-bold text-blue-600" : "font-medium text-gray-400"}`}
         >
-          팀
+          기웃허브
         </span>
       </button>
 
-      <div className="relative -top-2">
-        <button className="bg-blue-600 text-white rounded-full p-2.5 shadow-lg shadow-blue-200 hover:bg-blue-700 transition-colors">
-          <svg
-            className="w-7 h-7"
-            fill="none"
-            viewBox="0 0 24 24"
-            stroke="currentColor"
-          >
-            <path
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              strokeWidth={2.5}
-              d="M12 4v16m8-8H4"
-            />
-          </svg>
-        </button>
-      </div>
-
+      {/* 3. 채팅 탭 */}
       <button
-        onClick={() => navigate("/notifications")}
-        className="flex flex-col items-center gap-1"
+        onClick={() => navigate("/chat")}
+        className="flex flex-col items-center gap-1.5 w-16"
       >
         <svg
-          className={`w-6 h-6 ${location.pathname === "/notifications" ? "text-blue-600" : "text-gray-400 hover:text-gray-600"}`}
+          className={`w-6 h-6 ${isActive("/chat") ? "text-blue-600" : "text-gray-400 hover:text-gray-600"}`}
           fill="none"
           viewBox="0 0 24 24"
           stroke="currentColor"
@@ -81,22 +69,23 @@ export const BottomNav = () => {
             strokeLinecap="round"
             strokeLinejoin="round"
             strokeWidth={2}
-            d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"
+            d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"
           />
         </svg>
         <span
-          className={`text-[10px] ${location.pathname === "/notifications" ? "font-bold text-blue-600" : "font-medium text-gray-400"}`}
+          className={`text-[10px] ${isActive("/chat") ? "font-bold text-blue-600" : "font-medium text-gray-400"}`}
         >
-          알림
+          채팅
         </span>
       </button>
 
+      {/* 4. 마이 탭 */}
       <button
         onClick={() => navigate("/my")}
-        className="flex flex-col items-center gap-1"
+        className="flex flex-col items-center gap-1.5 w-16"
       >
         <svg
-          className={`w-6 h-6 ${location.pathname === "/my" ? "text-blue-600" : "text-gray-400 hover:text-gray-600"}`}
+          className={`w-6 h-6 ${isActive("/my") ? "text-blue-600" : "text-gray-400 hover:text-gray-600"}`}
           fill="none"
           viewBox="0 0 24 24"
           stroke="currentColor"
@@ -109,9 +98,9 @@ export const BottomNav = () => {
           />
         </svg>
         <span
-          className={`text-[10px] ${location.pathname === "/my" ? "font-bold text-blue-600" : "font-medium text-gray-400"}`}
+          className={`text-[10px] ${isActive("/my") ? "font-bold text-blue-600" : "font-medium text-gray-400"}`}
         >
-          마이
+          마이페이지
         </span>
       </button>
     </div>

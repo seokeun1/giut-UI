@@ -7,7 +7,7 @@ export const MyPageScreen = () => {
     <div className="flex flex-col h-full bg-gray-50">
       <div className="bg-white px-5 pt-6 pb-4 border-b border-gray-100">
         <h1 className="text-2xl font-extrabold text-gray-900 tracking-tight">
-          마이
+          마이페이지
         </h1>
       </div>
 
