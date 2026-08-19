@@ -11,6 +11,7 @@ import { TeamCreateScreen } from "./src/pages/TeamCreateScreen";
 import { TeamListScreen } from "./src/pages/TeamListScreen";
 import { TeamMemberSearchScreen } from "./src/pages/TeamMemberSearchScreen";
 import { ChatScreen } from "./src/pages/ChatScreen";
+import { MyPageScreen } from "./src/pages/MyPageScreen";
 
 export const Router = () => {
   return (
@@ -28,6 +29,7 @@ export const Router = () => {
         <Route element={<MainLayout />}>
           <Route path="/home" element={<ContestBoardScreen />} />
           <Route path="/team" element={<TeamListScreen />} />
+          <Route path="/my" element={<MyPageScreen />} />
         </Route>
       </Routes>
     </BrowserRouter>

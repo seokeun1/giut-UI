@@ -176,7 +176,7 @@ export const ProfileSetupScreen = () => {
           onClick={() => navigate("/home")}
           className="w-full bg-blue-600 text-white font-bold py-4 rounded-2xl text-lg hover:bg-blue-700 transition-colors shadow-sm"
         >
-          저장하고 시작하기
+          저장하기
         </button>
       </div>
     </div>

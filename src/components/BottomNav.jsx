@@ -88,7 +88,10 @@ export const BottomNav = () => {
         </span>
       </button>
 
-      <button className="flex flex-col items-center gap-1">
+      <button
+        onClick={() => navigate("/my")}
+        className="flex flex-col items-center gap-1"
+      >
         <svg
           className={`w-6 h-6 ${location.pathname === "/my" ? "text-blue-600" : "text-gray-400 hover:text-gray-600"}`}
           fill="none"
