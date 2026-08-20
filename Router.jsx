@@ -3,6 +3,7 @@ import { useEffect } from "react";
 import { EmptyLayout } from "./src/layouts/EmptyLayout";
 import { MainLayout } from "./src/layouts/MainLayout";
 import { HomeScreen } from "./src/pages/home/HomeScreen";
+import { HomeSearchScreen } from "./src/pages/home/HomeSearchScreen";
 import { OnboardingScreen } from "./src/pages/onboarding/OnboardingScreen";
 import { ProfileSetupScreen } from "./src/pages/onboarding/ProfileSetupScreen";
 import { ContestDetailScreen } from "./src/pages/home/ContestDetailScreen";
@@ -37,6 +38,7 @@ export const Router = () => {
           <Route path="/team/create" element={<TeamCreateScreen />} />
           <Route path="/team/detail" element={<TeamDetailScreen />} />
           <Route path="/notifications" element={<NotificationScreen />} />
+          <Route path="/search" element={<HomeSearchScreen />} />
         </Route>
 
         <Route element={<MainLayout />}>

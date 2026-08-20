@@ -48,7 +48,11 @@ export const HomeScreen = () => {
         </div>
         {/* 우측 아이콘 버튼 영역 */}
         <div className="flex gap-4 text-gray-800">
-          <button>
+          <button
+            type="button"
+            onClick={() => navigate("/search")}
+            aria-label="검색 열기"
+          >
             <svg
               className="w-6 h-6"
               fill="none"
