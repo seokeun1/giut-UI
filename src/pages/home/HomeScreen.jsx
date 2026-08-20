@@ -31,7 +31,7 @@ export const HomeScreen = () => {
   return (
     <div className="bg-gray-50 min-h-screen pb-24">
       {/* --- 2. 상단 헤더 --- */}
-      <div className="bg-white px-5 pt-6 pb-3 flex justify-between items-center shadow-sm shrink-0">
+      <div className="bg-white px-5 pt-7 pb-4 flex justify-between items-center shadow-sm shrink-0">
         {/* 👇 로고 이미지와 '기웃' 텍스트를 하나의 그룹으로 묶고 수평 정렬(items-center) 처리 */}
         <div className="flex items-center gap-2">
           <h1 className="text-2xl font-extrabold text-blue-600 tracking-tight">

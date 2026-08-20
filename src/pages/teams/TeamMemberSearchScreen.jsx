@@ -135,10 +135,10 @@ export const TeamMemberSearchScreen = () => {
           {filteredProfiles.map((profile) => (
             <article
               key={profile.id}
-              className="rounded-2xl border border-gray-100 bg-white p-2 shadow-sm"
+              className="rounded-2xl border border-gray-100 bg-white px-2 pt-4 pb-2 shadow-sm"
             >
               <div className="flex gap-4">
-                <div className="mt-1 ml-1 flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-gray-100 text-gray-400">
+                <div className="mt-1 ml-2 flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-gray-100 text-gray-400">
                   <svg
                     className="h-7 w-7"
                     fill="none"

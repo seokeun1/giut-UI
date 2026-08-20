@@ -7,7 +7,7 @@ export const HomeSearchScreen = () => {
 
   return (
     <div className="min-h-screen bg-gray-50">
-      <header className="flex items-center gap-3 bg-white px-5 py-4 shadow-sm">
+      <header className="flex items-center gap-3 bg-white px-5 pt-7 pb-4 shadow-sm">
         <button
           type="button"
           onClick={() => navigate(-1)}

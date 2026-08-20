@@ -36,9 +36,22 @@ export const ProfileSetupScreen = () => {
       <div className="flex justify-between items-center mb-10">
         <button
           onClick={() => navigate(-1)}
-          className="text-gray-800 text-2xl font-light"
+          aria-label="뒤로 가기"
+          className="p-2 text-gray-800"
         >
-          &lt;
+          <svg
+            className="h-5 w-5"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+          >
+            <path
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              strokeWidth={2}
+              d="M15 19l-7-7 7-7"
+            />
+          </svg>
         </button>
         <h1 className="text-lg font-bold text-gray-900">프로필 설정</h1>
         <button

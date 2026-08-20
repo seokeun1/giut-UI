@@ -28,9 +28,22 @@ export const TeamDetailScreen = () => {
       <div className="bg-white px-5 pt-6 pb-4 flex items-center shrink-0">
         <button
           onClick={() => navigate(-1)}
-          className="text-gray-800 text-2xl font-light mr-4"
+          aria-label="뒤로 가기"
+          className="mr-2 p-2 text-gray-800"
         >
-          &lt;
+          <svg
+            className="h-5 w-5"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+          >
+            <path
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              strokeWidth={2}
+              d="M15 19l-7-7 7-7"
+            />
+          </svg>
         </button>
         <h1 className="text-lg font-bold text-gray-900 truncate">
           {team.name}

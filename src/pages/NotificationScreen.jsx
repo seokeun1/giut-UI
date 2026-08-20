@@ -73,7 +73,8 @@ export const NotificationScreen = () => {
           {/* 👇 채팅창과 동일한 SVG 아이콘으로 교체! (-ml-2를 주어 좌측 여백을 자연스럽게 맞췄습니다) */}
           <button
             onClick={() => navigate(-1)}
-            className="text-gray-800 p-2 -ml-2"
+            aria-label="뒤로 가기"
+            className="text-gray-800 p-2"
           >
             <svg
               className="w-5 h-5"

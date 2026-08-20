@@ -43,9 +43,9 @@ export const ContestDetailScreen = () => {
     <div className="flex flex-col min-h-screen bg-white">
       {/* 상단 네비게이션 헤더 */}
       <div className="flex justify-between items-center px-5 py-4">
-        <button onClick={() => navigate(-1)} className="text-gray-800 p-1">
+        <button onClick={() => navigate(-1)} aria-label="뒤로 가기" className="text-gray-800 p-2">
           <svg
-            className="w-6 h-6"
+            className="w-5 h-5"
             fill="none"
             viewBox="0 0 24 24"
             stroke="currentColor"
@@ -104,7 +104,7 @@ export const ContestDetailScreen = () => {
 
         <div className="space-y-3">
           <div className="flex items-center text-sm">
-            <div className="w-24 flex items-center gap-2 text-gray-500">
+            <div className="w-24 shrink-0 whitespace-nowrap flex items-center gap-2 text-gray-500">
               <svg
                 className="w-4 h-4"
                 fill="none"
@@ -123,7 +123,7 @@ export const ContestDetailScreen = () => {
             <div className="text-gray-900">{contestDetail.period}</div>
           </div>
           <div className="flex items-center text-sm">
-            <div className="w-24 flex items-center gap-2 text-gray-500">
+            <div className="w-24 shrink-0 whitespace-nowrap flex items-center gap-2 text-gray-500">
               <svg
                 className="w-4 h-4"
                 fill="none"
@@ -142,7 +142,7 @@ export const ContestDetailScreen = () => {
             <div className="text-gray-900">{contestDetail.target}</div>
           </div>
           <div className="flex items-center text-sm">
-            <div className="w-24 flex items-center gap-2 text-gray-500">
+            <div className="w-24 shrink-0 whitespace-nowrap flex items-center gap-2 text-gray-500">
               <svg
                 className="w-4 h-4"
                 fill="none"
@@ -161,7 +161,7 @@ export const ContestDetailScreen = () => {
             <div className="text-gray-900">{contestDetail.prize}</div>
           </div>
           <div className="flex items-center text-sm">
-            <div className="w-24 flex items-center gap-2 text-gray-500">
+            <div className="w-24 shrink-0 whitespace-nowrap flex items-center gap-2 text-gray-500">
               <svg
                 className="w-4 h-4"
                 fill="none"
@@ -179,7 +179,7 @@ export const ContestDetailScreen = () => {
             </div>
             <a
               href="#"
-              className="text-blue-600 flex items-center gap-1 hover:underline truncate"
+              className="ml-2 min-w-0 flex-1 truncate text-blue-600 hover:underline"
             >
               {contestDetail.link}
             </a>
