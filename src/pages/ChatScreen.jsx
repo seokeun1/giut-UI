@@ -1,5 +1,5 @@
 import { useState, useRef, useEffect } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useParams } from "react-router-dom";
 
 const initialMessages = [
   {
@@ -42,6 +42,13 @@ const initialMessages = [
 
 export const ChatScreen = () => {
   const navigate = useNavigate();
+  const { teamId } = useParams();
+  const teamNames = {
+    "seoul-data": "서울 데이터 공모전 팀",
+    "esg-campaign": "ESG 캠페인 프로젝트",
+    "fintech-hackathon": "핀테크 해커톤 팀",
+  };
+  const teamName = teamNames[teamId] ?? "팀 채팅";
 
   const [messages, setMessages] = useState(initialMessages);
   const [inputText, setInputText] = useState("");
@@ -103,9 +110,7 @@ export const ChatScreen = () => {
         </button>
 
         <div className="flex flex-col items-center">
-          <h1 className="text-base font-bold text-gray-900">
-            AI로 세상을 이롭게
-          </h1>
+          <h1 className="text-base font-bold text-gray-900">{teamName}</h1>
           <span className="text-xs text-gray-500">4명</span>
         </div>
 

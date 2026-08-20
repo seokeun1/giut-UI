@@ -11,6 +11,7 @@ import { ContestDetailScreen } from "./src/pages/home/ContestDetailScreen";
 import { TeamCreateScreen } from "./src/pages/teams/TeamCreateScreen";
 import { TeamMemberSearchScreen } from "./src/pages/teams/TeamMemberSearchScreen";
 import { ChatScreen } from "./src/pages/ChatScreen";
+import { ChatListScreen } from "./src/pages/ChatListScreen";
 import { MyPageScreen } from "./src/pages/MyPageScreen";
 import { NotificationScreen } from "./src/pages/NotificationScreen";
 import { TeamDetailScreen } from "./src/pages/teams/TeamDetailScreen";
@@ -39,12 +40,13 @@ export const Router = () => {
           <Route path="/notifications" element={<NotificationScreen />} />
           <Route path="/search" element={<HomeSearchScreen />} />
           <Route path="/opportunities/:type" element={<OpportunityListScreen />} />
+          <Route path="/chat/:teamId" element={<ChatScreen />} />
         </Route>
 
         <Route element={<MainLayout />}>
           <Route path="/home" element={<HomeScreen />} />
           <Route path="/team/search" element={<TeamMemberSearchScreen />} />
-          <Route path="/chat" element={<ChatScreen />} />
+          <Route path="/chat" element={<ChatListScreen />} />
           <Route path="/my" element={<MyPageScreen />} />
         </Route>
       </Routes>
