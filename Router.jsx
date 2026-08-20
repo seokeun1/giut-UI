@@ -4,6 +4,7 @@ import { EmptyLayout } from "./src/layouts/EmptyLayout";
 import { MainLayout } from "./src/layouts/MainLayout";
 import { HomeScreen } from "./src/pages/home/HomeScreen";
 import { HomeSearchScreen } from "./src/pages/home/HomeSearchScreen";
+import { OpportunityListScreen } from "./src/pages/home/OpportunityListScreen";
 import { OnboardingScreen } from "./src/pages/onboarding/OnboardingScreen";
 import { ProfileSetupScreen } from "./src/pages/onboarding/ProfileSetupScreen";
 import { ContestDetailScreen } from "./src/pages/home/ContestDetailScreen";
@@ -20,10 +21,8 @@ export const Router = () => {
       localStorage.removeItem("teamList"); // 팀 데이터 삭제
     };
 
-    // 브라우저가 새로고침되거나 탭이 닫히기 직전에 함수를 실행합니다.
     window.addEventListener("beforeunload", clearDataOnRefresh);
 
-    // 컴포넌트가 사라질 때 이벤트 리스너도 깔끔하게 정리합니다.
     return () => {
       window.removeEventListener("beforeunload", clearDataOnRefresh);
     };
@@ -39,6 +38,7 @@ export const Router = () => {
           <Route path="/team/detail" element={<TeamDetailScreen />} />
           <Route path="/notifications" element={<NotificationScreen />} />
           <Route path="/search" element={<HomeSearchScreen />} />
+          <Route path="/opportunities/:type" element={<OpportunityListScreen />} />
         </Route>
 
         <Route element={<MainLayout />}>

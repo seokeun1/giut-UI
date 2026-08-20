@@ -99,7 +99,11 @@ export const HomeScreen = () => {
         <div className="bg-white rounded-2xl p-5 shadow-sm border border-gray-100">
           <div className="flex justify-between items-center mb-4">
             <h3 className="font-bold text-lg text-gray-900">🏆 인기 공모전</h3>
-            <button className="text-xs text-gray-400 font-medium hover:text-gray-600 flex items-center">
+            <button
+              type="button"
+              onClick={() => navigate("/opportunities/contests")}
+              className="text-xs text-gray-400 font-medium hover:text-gray-600 flex items-center"
+            >
               더보기
               <svg
                 className="w-3 h-3 ml-0.5"
@@ -121,8 +125,10 @@ export const HomeScreen = () => {
             {contestList.map((item) => (
               <div
                 key={item.id}
-                onClick={() => navigate("/detail")}
-                className="flex justify-between items-center cursor-pointer group"
+                onClick={() => item.id === 1 && navigate("/detail")}
+                className={`flex justify-between items-center group ${
+                  item.id === 1 ? "cursor-pointer" : "cursor-default"
+                }`}
               >
                 <div className="flex items-center gap-3 overflow-hidden">
                   <span className="text-[10px] font-bold text-blue-600 bg-blue-50 px-2 py-1 rounded shrink-0">
@@ -145,7 +151,11 @@ export const HomeScreen = () => {
             <h3 className="font-bold text-lg text-gray-900">
               ✨ 추천 대외활동
             </h3>
-            <button className="text-xs text-gray-400 font-medium hover:text-gray-600 flex items-center">
+            <button
+              type="button"
+              onClick={() => navigate("/opportunities/activities")}
+              className="text-xs text-gray-400 font-medium hover:text-gray-600 flex items-center"
+            >
               더보기
               <svg
                 className="w-3 h-3 ml-0.5"
